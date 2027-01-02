@@ -6,7 +6,7 @@
 // The difference: every motion here repeats exactly every LOOP seconds, so the
 // recorded frames play back as a seamless loop.
 //
-// Run: node scripts/koi-pond-banner.mjs   →   writes assets/koi-pond.svg
+// Run: node scripts/koi-pond-banner.mjs   →   writes assets/koi-pond-light.svg and koi-pond-dark.svg
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -303,10 +303,9 @@ const frameGroups = frames
   })
   .join("\n");
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xml:space="preserve" role="img" aria-label="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond">
+const buildSvg = (theme) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xml:space="preserve" role="img" aria-label="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond">
 <style>
-svg{--ink:#0a0a0a;--paper:#fafafa;--muted:#6b6b6b;--water:.9}
-@media (prefers-color-scheme:dark){svg{--ink:#f2f2f2;--paper:#0a0a0a;--muted:#8f8f8f;--water:.55}}
+svg{--ink:${theme.ink};--paper:${theme.paper};--muted:${theme.muted};--water:${theme.water}}
 .bg{fill:var(--paper)}
 .pond text{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:${FONT_SIZE}px;fill:var(--ink);white-space:pre}
 .w{opacity:var(--water)}
@@ -337,7 +336,18 @@ ${frameGroups}
 </svg>
 `;
 
+// Two files, one per GitHub theme. The README picks one with <picture>, which follows
+// the viewer's GitHub theme setting (an SVG's own media query would follow the OS instead).
+// Colours are the portfolio's --ink / --paper / --muted.
+const themes = {
+  light: { ink: "#0a0a0a", paper: "#fafafa", muted: "#6b6b6b", water: 0.9 },
+  dark: { ink: "#f2f2f2", paper: "#0a0a0a", muted: "#8f8f8f", water: 0.55 },
+};
+
 mkdirSync(new URL("../assets/", import.meta.url), { recursive: true });
-const out = new URL("../assets/koi-pond.svg", import.meta.url);
-writeFileSync(out, svg);
-console.log(`wrote ${out.pathname}: ${FRAMES} frames, ${(svg.length / 1024).toFixed(0)} KB`);
+for (const [name, theme] of Object.entries(themes)) {
+  const svg = buildSvg(theme);
+  const out = new URL(`../assets/koi-pond-${name}.svg`, import.meta.url);
+  writeFileSync(out, svg);
+  console.log(`wrote ${out.pathname}: ${FRAMES} frames, ${(svg.length / 1024).toFixed(0)} KB`);
+}

@@ -1,49 +1,53 @@
-<a href="https://samson-portfolio-seven.vercel.app"><img width="100%" src="./assets/koi-pond.svg" alt="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond" /></a>
+<a href="https://samson-portfolio-seven.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/koi-pond-dark.svg" />
+    <img width="100%" src="./assets/koi-pond-light.svg" alt="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond" />
+  </picture>
+</a>
 
 <div align="center">
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=7AA2F7&center=true&vCenter=true&width=520&lines=Full-stack+developer+%C2%B7+PERN+stack;Building+clean+APIs+and+fast+UIs;Constantly+learning+something+new" alt="Typing intro" /></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&pause=1200&color=8f8f8f&center=true&vCenter=true&width=520&lines=Full-stack+developer+%C2%B7+PERN+stack;Building+clean+APIs+and+fast+UIs" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&pause=1200&color=6b6b6b&center=true&vCenter=true&width=520&lines=Full-stack+developer+%C2%B7+PERN+stack;Building+clean+APIs+and+fast+UIs" alt="Full-stack developer, PERN stack" />
+</picture>
 
-<a href="https://samson-portfolio-seven.vercel.app"><img src="https://img.shields.io/badge/Portfolio-1a1b27?style=for-the-badge&logo=vercel&logoColor=7AA2F7" alt="Portfolio" /></a>
-<a href="mailto:m.angelinesamson@gmail.com"><img src="https://img.shields.io/badge/Email-1a1b27?style=for-the-badge&logo=gmail&logoColor=BB9AF7" alt="Email" /></a>
+<a href="https://samson-portfolio-seven.vercel.app">Portfolio</a> · <a href="mailto:m.angelinesamson@gmail.com">Email</a>
 
 </div>
 
 ---
 
-### 🛠️ Stack
+### Stack
 
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=postgres,express,react,nodejs,js,git&theme=dark&perline=8" alt="PostgreSQL, Express, React, Node.js, JavaScript, Git" />
-  </a>
-</p>
+<a href="https://skillicons.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,express,react,nodejs,js,git&theme=dark&perline=8" />
+    <img src="https://skillicons.dev/icons?i=postgres,express,react,nodejs,js,git&theme=light&perline=8" alt="PostgreSQL, Express, React, Node.js, JavaScript, Git" />
+  </picture>
+</a>
 
 ---
 
-### 📊 GitHub Activity
+### GitHub Activity
 
 <div align="center">
-  <img
-    height="170"
-    src="https://github-readme-stats-fast.vercel.app/api?username=AnzuWanzu&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&theme=tokyonight"
-    alt="GitHub statistics"
-  />
-  <img
-    height="170"
-    src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AnzuWanzu&layout=compact&langs_count=8&hide_border=true&theme=tokyonight"
-    alt="Most-used languages"
-  />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=AnzuWanzu&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&bg_color=0a0a0a&title_color=f2f2f2&text_color=8f8f8f&icon_color=f2f2f2&ring_color=f2f2f2" />
+    <img height="170" src="https://github-readme-stats-fast.vercel.app/api?username=AnzuWanzu&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&bg_color=fafafa&title_color=0a0a0a&text_color=6b6b6b&icon_color=0a0a0a&ring_color=0a0a0a" alt="GitHub statistics" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AnzuWanzu&layout=compact&langs_count=8&hide_border=true&bg_color=0a0a0a&title_color=f2f2f2&text_color=8f8f8f" />
+    <img height="170" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AnzuWanzu&layout=compact&langs_count=8&hide_border=true&bg_color=fafafa&title_color=0a0a0a&text_color=6b6b6b" alt="Most-used languages" />
+  </picture>
   <br />
-  <img
-    src="https://github-readme-stats-fast.vercel.app/api/streak?username=AnzuWanzu&hide_border=true&theme=tokyonight"
-    alt="GitHub contribution streak"
-  />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=AnzuWanzu&hide_border=true&background=0a0a0a&ring=f2f2f2&fire=f2f2f2&currStreakNum=f2f2f2&sideNums=f2f2f2&currStreakLabel=f2f2f2&sideLabels=8f8f8f&dates=8f8f8f&stroke=2a2a2a" />
+    <img src="https://streak-stats.demolab.com?user=AnzuWanzu&hide_border=true&background=fafafa&ring=0a0a0a&fire=0a0a0a&currStreakNum=0a0a0a&sideNums=0a0a0a&currStreakLabel=0a0a0a&sideLabels=6b6b6b&dates=6b6b6b&stroke=e5e5e5" alt="GitHub contribution streak" />
+  </picture>
   <br />
-  <img
-    width="100%"
-    src="https://github-readme-activity-graph.vercel.app/graph?username=AnzuWanzu&theme=tokyo-night&hide_border=true&area=true"
-    alt="Contribution activity graph"
-  />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=AnzuWanzu&bg_color=0a0a0a&color=8f8f8f&line=f2f2f2&point=f2f2f2&area=true&area_color=f2f2f2&hide_border=true" />
+    <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=AnzuWanzu&bg_color=fafafa&color=6b6b6b&line=0a0a0a&point=0a0a0a&area=true&area_color=0a0a0a&hide_border=true" alt="Contribution activity graph" />
+  </picture>
 </div>
-
