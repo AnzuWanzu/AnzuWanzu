@@ -1,4 +1,4 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:05061a,35:161437,70:3b2a6e,100:7b4fb8&text=Angie%20Samson&fontColor=EEF0FF&fontSize=66&fontAlignY=36&desc=Software%20Engineer%20%C2%B7%20Bukidnon,%20Philippines&descSize=19&descAlignY=56&descColor=C3B5FF&animation=twinkling" alt="Angie Samson, Software Engineer, Bukidnon, Philippines" />
+<a href="https://samson-portfolio-seven.vercel.app"><img width="100%" src="./assets/koi-pond.svg" alt="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond" /></a>
 
 <div align="center">
 
@@ -47,4 +47,3 @@
   />
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:7b4fb8,30:3b2a6e,65:161437,100:05061a" alt="" />
