@@ -21,7 +21,7 @@ const FONT_SIZE = 10;
 
 // ---- Timing ---------------------------------------------------------------
 const LOOP = 16; // seconds before the animation repeats
-const FPS = 15; // 8 looked choppy
+const FPS = 20; // 8 looked choppy
 const FRAMES = LOOP * FPS;
 const SIM_HZ = 45; // wave steps per second (same as the portfolio)
 const SIM_STEPS = LOOP * SIM_HZ; // steps per loop
@@ -284,52 +284,61 @@ for (let i = 0; i < FRAMES; i++) {
 }
 
 // ---- Write the SVG --------------------------------------------------------
+// Performance notes (earlier versions stuttered):
+// - Thousands of SVG <text> elements made every frame change slow. Each frame is
+//   now ONE <pre> of HTML inside a <foreignObject>: browsers lay out a block of
+//   monospace text far faster, the same way the portfolio's canvas draws whole rows.
+// - Koi runs are wrapped in <b> (full ink); the rest of the block is water (dimmer).
+// - Frames are shown one at a time by a CSS animation on `visibility`.
+// - The left-side fade is a CSS mask on one static wrapper.
 const fmt = (n) => +n.toFixed(2);
 
-/** A text row, trimmed, with its width pinned to the grid so any monospace font lines up. */
-function row(line, r, cls) {
-  const start = line.search(/\S/);
-  if (start < 0) return "";
-  const text = line.slice(start).trimEnd();
-  return `<text class="${cls}" x="${fmt(start * CHAR_W)}" y="${fmt(r * LINE_H + 8.5)}" textLength="${fmt(text.length * CHAR_W)}">${text}</text>`;
+/** One frame: water and koi merged into a single block of text. */
+function frameText({ water, koi }) {
+  const lines = [];
+  for (let r = 0; r < ROWS; r++) {
+    let out = "", inKoi = false;
+    for (let c = 0; c < COLS; c++) {
+      const k = koi[r][c];
+      const isKoi = k !== " ";
+      if (isKoi !== inKoi) { out += isKoi ? "<b>" : "</b>"; inKoi = isKoi; }
+      out += isKoi ? k : water[r][c];
+    }
+    if (inKoi) out += "</b>";
+    lines.push(out.trimEnd());
+  }
+  return lines.join("\n");
 }
 
-const frameStep = 100 / FRAMES;
-const frameGroups = frames
-  .map(({ water, koi }, i) => {
-    const rows = water.map((l, r) => row(l, r, "w")).join("") + koi.map((l, r) => row(l, r, "k")).join("");
-    const delay = fmt(i / FPS - LOOP);
-    return `<g class="f" style="animation-delay:${delay}s">${rows}</g>`;
-  })
+const frameBlocks = frames
+  .map((f, i) => `<pre style="animation-delay:${fmt(i / FPS - LOOP)}s">${frameText(f)}</pre>`)
   .join("\n");
 
-const buildSvg = (theme) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xml:space="preserve" role="img" aria-label="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond">
+const buildSvg = (theme) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Angie Samson, Full-stack Software Engineer, Bukidnon, Philippines, over an animated ASCII koi pond">
 <style>
-svg{--ink:${theme.ink};--paper:${theme.paper};--muted:${theme.muted};--water:${theme.water}}
-.bg{fill:var(--paper)}
-.pond text{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:${FONT_SIZE}px;fill:var(--ink);white-space:pre}
-.w{opacity:var(--water)}
-.f{opacity:0;animation:show ${LOOP}s steps(1,end) infinite}
-@keyframes show{0%{opacity:1}${fmt(frameStep)}%{opacity:0}100%{opacity:0}}
-.halo{stroke:var(--paper);stroke-linejoin:round;paint-order:stroke}
-.role{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:1.2px;fill:var(--muted)}
-.name{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:84px;font-weight:500;letter-spacing:-3.6px;fill:var(--ink)}
-.tag{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:20px;fill:var(--muted)}
-.dot{fill:var(--ink)}
+.pond{width:${W}px;height:${H}px;overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(to right,transparent 5%,rgba(0,0,0,.45) 40%,#000 75%);
+  mask-image:linear-gradient(to right,transparent 5%,rgba(0,0,0,.45) 40%,#000 75%)}
+.pond pre{position:absolute;inset:0;margin:0;visibility:hidden;
+  font:${FONT_SIZE}px/${LINE_H}px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  letter-spacing:calc(${fmt(CHAR_W)}px - 1ch);font-variant-ligatures:none;
+  color:${theme.ink};opacity:1;
+  animation:show ${LOOP}s steps(1,end) infinite}
+.pond pre{color:color-mix(in srgb,${theme.ink} ${Math.round(theme.water * 100)}%,transparent)}
+.pond b{font-weight:400;color:${theme.ink}}
+@keyframes show{0%{visibility:visible}${fmt(100 / FRAMES)}%{visibility:hidden}100%{visibility:hidden}}
+.halo{stroke:${theme.paper};stroke-linejoin:round;paint-order:stroke}
+.role{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:1.2px;fill:${theme.muted}}
+.name{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:84px;font-weight:500;letter-spacing:-3.6px;fill:${theme.ink}}
+.tag{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:20px;fill:${theme.muted}}
 </style>
-<defs>
-<linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
-<stop offset="0.05" stop-color="#fff" stop-opacity="0"/>
-<stop offset="0.4" stop-color="#fff" stop-opacity="0.45"/>
-<stop offset="0.75" stop-color="#fff" stop-opacity="1"/>
-</linearGradient>
-<mask id="pondMask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
-</defs>
-<rect class="bg" width="${W}" height="${H}" rx="12"/>
-<g class="pond" mask="url(#pondMask)">
-${frameGroups}
-</g>
-<circle class="dot" cx="52" cy="66" r="3"/>
+<rect width="${W}" height="${H}" rx="12" fill="${theme.paper}"/>
+<foreignObject width="${W}" height="${H}">
+<div xmlns="http://www.w3.org/1999/xhtml" class="pond">
+${frameBlocks}
+</div>
+</foreignObject>
+<circle cx="52" cy="66" r="3" fill="${theme.ink}"/>
 <text class="role halo" x="64" y="70" stroke-width="6">FULL-STACK SOFTWARE ENGINEER · BUKIDNON, PHILIPPINES</text>
 <text class="name halo" x="44" y="196" stroke-width="14">Angie Samson.</text>
 <text class="tag halo" x="48" y="244" stroke-width="8">Constantly learning.</text>
