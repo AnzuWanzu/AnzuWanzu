@@ -20,12 +20,14 @@
 
 ### Stack
 
-<a href="https://skillicons.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres%2Cexpress%2Creact%2Cnodejs%2Cjs%2Cgit&theme=dark&perline=8" />
-    <img src="https://skillicons.dev/icons?i=postgres%2Cexpress%2Creact%2Cnodejs%2Cjs%2Cgit&theme=light&perline=8" alt="PostgreSQL, Express, React, Node.js, JavaScript, Git" />
-  </picture>
-</a>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=postgres&theme=light" alt="PostgreSQL" title="PostgreSQL" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=express&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=express&theme=light" alt="Express" title="Express" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=react&theme=light" alt="React" title="React" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=nodejs&theme=light" alt="Node.js" title="Node.js" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=js&theme=light" alt="JavaScript" title="JavaScript" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git&theme=dark" /><img width="48" src="https://skillicons.dev/icons?i=git&theme=light" alt="Git" title="Git" /></picture>
+</p>
 
 ---
 
