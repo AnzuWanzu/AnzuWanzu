@@ -22,8 +22,8 @@
 
 <a href="https://skillicons.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,express,react,nodejs,js,git&theme=dark&perline=8" />
-    <img src="https://skillicons.dev/icons?i=postgres,express,react,nodejs,js,git&theme=light&perline=8" alt="PostgreSQL, Express, React, Node.js, JavaScript, Git" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres%2Cexpress%2Creact%2Cnodejs%2Cjs%2Cgit&theme=dark&perline=8" />
+    <img src="https://skillicons.dev/icons?i=postgres%2Cexpress%2Creact%2Cnodejs%2Cjs%2Cgit&theme=light&perline=8" alt="PostgreSQL, Express, React, Node.js, JavaScript, Git" />
   </picture>
 </a>
 
