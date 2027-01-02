@@ -12,7 +12,7 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&pause=1200&color=6b6b6b&center=true&vCenter=true&width=520&lines=Full-stack+developer+%C2%B7+PERN+stack;Building+clean+APIs+and+fast+UIs" alt="Full-stack developer, PERN stack" />
 </picture>
 
-<a href="https://samson-portfolio-seven.vercel.app">Portfolio</a> · <a href="mailto:m.angelinesamson@gmail.com">Email</a>
+<a href="https://samson-portfolio-seven.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-portfolio-dark.svg" /><img src="./assets/link-portfolio-light.svg" alt="Portfolio" /></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:m.angelinesamson@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg" /><img src="./assets/link-email-light.svg" alt="Email" /></picture></a>
 
 </div>
 

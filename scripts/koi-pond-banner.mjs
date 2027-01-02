@@ -20,8 +20,8 @@ const H = ROWS * LINE_H; // 330
 const FONT_SIZE = 10;
 
 // ---- Timing ---------------------------------------------------------------
-const LOOP = 20; // seconds before the animation repeats
-const FPS = 8;
+const LOOP = 16; // seconds before the animation repeats
+const FPS = 15; // 8 looked choppy
 const FRAMES = LOOP * FPS;
 const SIM_HZ = 45; // wave steps per second (same as the portfolio)
 const SIM_STEPS = LOOP * SIM_HZ; // steps per loop
